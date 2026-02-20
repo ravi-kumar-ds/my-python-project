@@ -1,40 +1,39 @@
-#                       PROJECT 1: SNAKE, WATER, GUN GAME                                    
-
 import random
 
-#..............................Instructions............................
-print("Hello👋 user you play fun game which name is snake, water, and gun 🔥")
-print("In this game you want to chose three options(Snake🐍, Water💧, Gun🔫)")
+print("Hello 👋 user you play fun game which name is snake, water, and gun 🔥")
+print("In this game you want to choose three options (Snake🐍, Water💧, Gun🔫)")
 
-#.............................user input...............................
+# Use Dictionary for full names.
+choices = {
+    's': "Snake 🐍",
+    'w': "Water 💧",
+    'g': "Gun 🔫"
+}
 
-u = input("Enter option(s for snake, g for gun, w for water) :")
-user = u.lower()   # for convert upper latter into lower
-print(f"Your choice is {user}")
+# User input
+u = input("Enter option (s for snake, g for gun, w for water) : ")
+user = u.lower()
 
-
-#...........................computer input...............................
-
+# Computer choice
 option = ['s', 'w', 'g']
-computer = random.choice(option)  #computer randomly chose option from option list
-print(f"Computer choice is {computer}")
+computer = random.choice(option)
 
+# Print Choices.
+if user in choices:
+    print(f"Your choice is {choices[user]}")
+    print(f"Computer choice is {choices[computer]}")
+else:
+    print("Invalid input ❌")
+    exit()
 
-#............conditional expression for win, lose, and draw................
-
+# Game logic
 if user == computer:
-        print("Result : Draw! 🤝")
+    print("Result : Draw! 🤝")
 
-elif (user == 's' and computer == 'w'):
-        print("Result : You win! 🎉")
-elif(user == 'w' and computer == 'g'):
-        print("Result : You win! 🎉")
-elif(user == 'g' and computer == 's'):
-        print("Result : You win! 🎉")
-
-elif user in option:
-        print("Result : You lose! 😢")
+elif (user == 's' and computer == 'w') or \
+     (user == 'w' and computer == 'g') or \
+     (user == 'g' and computer == 's'):
+    print("Result : You win! 🎉")
 
 else:
-
-        print("Invalid input ❌")
+    print("Result : You lose! 😢")
