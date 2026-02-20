@@ -32,8 +32,9 @@ elif(user == 'w' and computer == 'g'):
 elif(user == 'g' and computer == 's'):
         print("Result : You win! 🎉")
 
-elif user in choices:
+elif user in option:
         print("Result : You lose! 😢")
 
 else:
+
         print("Invalid input ❌")
